@@ -1,0 +1,15 @@
+using amigosecreto.Entities;
+using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore;
+
+namespace amigosecreto.Data;
+
+public class AppDbContext : IdentityDbContext<ApplicationUser>
+{
+    public AppDbContext(DbContextOptions<AppDbContext> options) : base(options)
+    {
+       
+    }
+    public DbSet<Gift> Gifts { get; set;}
+    // Add DbSet properties for your entities here
+}
