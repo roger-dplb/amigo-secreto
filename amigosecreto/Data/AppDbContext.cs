@@ -11,5 +11,7 @@ public class AppDbContext : IdentityDbContext<ApplicationUser>
        
     }
     public DbSet<Gift> Gifts { get; set;}
+    public DbSet<Group> Groups { get; set;}
+    public DbSet<GroupMember> GroupMembers { get; set;}
     // Add DbSet properties for your entities here
 }
