@@ -33,4 +33,6 @@ if (app.Environment.IsProduction())
 
 app.MapUserEndpoints();
 app.MapGiftsEndpoints();
+app.MapGroupsEndpoints();
+app.MapGroupMembersEndpoint();
 app.Run();
