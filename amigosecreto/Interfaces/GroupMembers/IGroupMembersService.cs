@@ -5,9 +5,9 @@ namespace amigosecreto.Interfaces.GroupMembers;
 
 public interface IGroupMembersService
 {
-    public Task<List<GroupDto>>GetGroupsByUserId(string userId);
+    public Task<List<GroupDto>> GetGroupsByUserId(string userId);
     public Task<GroupMemberDto> AddGroupMember(CreateGroupMemberDto dto);
     public Task<bool> DeleteGroupMember(int groupId, string userId);
-    
-    
+
+
 }

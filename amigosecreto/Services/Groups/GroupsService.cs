@@ -9,7 +9,7 @@ using AutoMapper;
 
 namespace amigosecreto.Services.Groups;
 
-public class GroupsService (IGroupsRepository repository, IMapper mapper, IUserService userService, IGroupMembersRepository groupMembersRepository) : IGroupsService
+public class GroupsService(IGroupsRepository repository, IMapper mapper, IUserService userService, IGroupMembersRepository groupMembersRepository) : IGroupsService
 {
     private readonly IGroupsRepository _repository = repository;
     private readonly IMapper _mapper = mapper;
@@ -63,7 +63,8 @@ public class GroupsService (IGroupsRepository repository, IMapper mapper, IUserS
         if (groupExists == null)
         {
             throw new NotFoundException("Group", groupId);
-        };
+        }
+        ;
         return await _repository.DeleteGroup(groupExists);
     }
 

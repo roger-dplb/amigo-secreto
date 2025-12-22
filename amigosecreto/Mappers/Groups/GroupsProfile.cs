@@ -9,7 +9,7 @@ public class GroupsProfile : Profile
     {
         CreateMap<DTOs.Groups.CreateGroupDto, Group>().ReverseMap();
         CreateMap<Group, DTOs.Groups.GroupDto>().ReverseMap();
-        CreateMap<DTOs.Groups.UpdateGroupDto,Group>().ReverseMap();
+        CreateMap<DTOs.Groups.UpdateGroupDto, Group>().ReverseMap();
         CreateMap<Group, DTOs.Groups.UpdateGroupDto>().ReverseMap();
         CreateMap<Group, DTOs.Groups.GroupDto>().ReverseMap();
     }

@@ -41,7 +41,7 @@ public static class GroupMembersEndpoints
             IGroupMembersService service
         ) =>
         {
-            await service.DeleteGroupMember(id,userId);
+            await service.DeleteGroupMember(id, userId);
             return Results.NoContent();
         });
     }

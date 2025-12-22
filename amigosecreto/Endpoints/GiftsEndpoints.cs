@@ -8,11 +8,11 @@ public static class GiftsEndpoints
     public static void MapGiftsEndpoints(this WebApplication app)
     {
         var group = app.MapGroup("").WithTags("Gifts");
-        group.MapGet("/users/{userId}/gifts",GetGiftByUserId);
+        group.MapGet("/users/{userId}/gifts", GetGiftByUserId);
         group.MapGet("/gifts/{id:int}", GetGiftById);
         group.MapPost("/gifts", CreateGift);
         group.MapPatch("/gifts/{id:int}", UpdateGift);
-        group.MapDelete("/gifts/{id:int}",DeleteGift);
+        group.MapDelete("/gifts/{id:int}", DeleteGift);
     }
     private static async Task<IResult> GetGiftByUserId(string userId, IGiftsService giftsService)
     {

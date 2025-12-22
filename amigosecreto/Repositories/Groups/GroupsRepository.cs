@@ -5,12 +5,12 @@ using Microsoft.EntityFrameworkCore;
 
 namespace amigosecreto.Repositories.Groups;
 
-public class GroupsRepository (AppDbContext dbContext): IGroupsRepository
+public class GroupsRepository(AppDbContext dbContext) : IGroupsRepository
 {
     private readonly AppDbContext _dbContext = dbContext;
     public async Task<Group?> GetGroupById(int id)
     {
-       return await _dbContext.Groups.FindAsync(id);
+        return await _dbContext.Groups.FindAsync(id);
     }
 
     public async Task<List<Group>> GetGroupsByUserId(string userId)
@@ -24,7 +24,7 @@ public class GroupsRepository (AppDbContext dbContext): IGroupsRepository
     {
         _dbContext.Groups.Add(group);
         await _dbContext.SaveChangesAsync();
-        
+
         return group;
     }
 

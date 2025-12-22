@@ -19,10 +19,10 @@ public static class DependencyInjection
         this IServiceCollection services)
     {
         services.AddScoped<IUserService, UserService>();
-        services.AddScoped<IGiftsRepository, GiftsRepository>() ;
+        services.AddScoped<IGiftsRepository, GiftsRepository>();
         services.AddScoped<IGiftsService, GiftsService>();
         services.AddScoped<IGroupsService, GroupsService>();
-        services.AddScoped<IGroupsRepository,GroupsRepository>();
+        services.AddScoped<IGroupsRepository, GroupsRepository>();
         services.AddScoped<IGroupMembersRepository, GroupMembersRepository>();
         services.AddScoped<IGroupMembersService, GroupMembersService>();
 

@@ -9,5 +9,5 @@ public interface IGroupsRepository
     public Task<Group?> CreateGroup(Group group);
     public Task<bool> DeleteGroup(Group group);
     public Task<Group?> UpdateGroup(Group group);
-    
+
 }

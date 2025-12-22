@@ -6,14 +6,14 @@ using AutoMapper;
 
 namespace amigosecreto.Services.Gifts;
 
-public class GiftsService (IGiftsRepository repository, IMapper mapper) : IGiftsService
+public class GiftsService(IGiftsRepository repository, IMapper mapper) : IGiftsService
 {
     private readonly IGiftsRepository _repository = repository;
     private readonly IMapper _mapper = mapper;
     public async Task<List<GiftsDto>> GetGiftsByUserId(string userId)
     {
-       var gifts = await _repository.GetGiftsByUserId(userId);
-       return _mapper.Map<List<GiftsDto>>(gifts);
+        var gifts = await _repository.GetGiftsByUserId(userId);
+        return _mapper.Map<List<GiftsDto>>(gifts);
     }
 
     public async Task<GiftsDto> GetGiftById(int id)
@@ -30,7 +30,7 @@ public class GiftsService (IGiftsRepository repository, IMapper mapper) : IGifts
     {
         var newGift = _mapper.Map<Gift>(gift);
         var createdGift = await _repository.CreateGift(newGift);
-        return  _mapper.Map<GiftsDto>(createdGift);
+        return _mapper.Map<GiftsDto>(createdGift);
     }
 
     public async Task DeleteGift(int id)
@@ -39,9 +39,10 @@ public class GiftsService (IGiftsRepository repository, IMapper mapper) : IGifts
         if (giftExists == null)
         {
             throw new NotFoundException("Gift", id);
-        };
+        }
+        ;
         await _repository.DeleteGift(giftExists);
-      
+
     }
 
     public async Task<GiftsDto> UpdateGift(int id, UpdateGiftDto gift)
@@ -50,7 +51,8 @@ public class GiftsService (IGiftsRepository repository, IMapper mapper) : IGifts
         if (giftExists == null)
         {
             throw new NotFoundException("Gift", id);
-        }; 
+        }
+        ;
         _mapper.Map(gift, giftExists);
         var updatedGift = await _repository.UpdateGift(giftExists);
         return _mapper.Map<GiftsDto>(updatedGift);

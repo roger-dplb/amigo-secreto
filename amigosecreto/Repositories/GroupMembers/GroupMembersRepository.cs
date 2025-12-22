@@ -5,7 +5,7 @@ using Microsoft.EntityFrameworkCore;
 
 namespace amigosecreto.Repositories.GroupMembers;
 
-public class GroupMembersRepository (AppDbContext dbContext) : IGroupMembersRepository
+public class GroupMembersRepository(AppDbContext dbContext) : IGroupMembersRepository
 {
     private readonly AppDbContext _dbContext = dbContext;
     public async Task<List<Group>> GetGroupsByUserId(string userId)

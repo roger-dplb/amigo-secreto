@@ -3,7 +3,7 @@ using amigosecreto.Interfaces.Groups;
 
 namespace amigosecreto.Endpoints;
 
-public static class GroupsEndpoints 
+public static class GroupsEndpoints
 
 {
     public static void MapGroupsEndpoints(this WebApplication app)
@@ -42,5 +42,5 @@ public static class GroupsEndpoints
         await groupsService.DeleteGroup(id);
         return Results.NoContent();
     }
-    
+
 }

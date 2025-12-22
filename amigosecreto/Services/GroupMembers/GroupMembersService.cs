@@ -7,7 +7,7 @@ using AutoMapper;
 
 namespace amigosecreto.Services.GroupMembers;
 
-public class GroupMembersService (IGroupMembersRepository repository, IMapper mapper) : IGroupMembersService
+public class GroupMembersService(IGroupMembersRepository repository, IMapper mapper) : IGroupMembersService
 {
     private readonly IGroupMembersRepository _repository = repository;
     private readonly IMapper _mapper = mapper;

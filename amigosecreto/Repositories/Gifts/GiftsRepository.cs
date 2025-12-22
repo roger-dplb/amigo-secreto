@@ -27,7 +27,7 @@ public class GiftsRepository(AppDbContext context) : IGiftsRepository
 
     public async Task<bool> DeleteGift(Gift gift)
     {
-         _context.Gifts.Remove(gift);
+        _context.Gifts.Remove(gift);
         await _context.SaveChangesAsync();
         return true;
     }
@@ -40,4 +40,3 @@ public class GiftsRepository(AppDbContext context) : IGiftsRepository
     }
 }
 
-    
