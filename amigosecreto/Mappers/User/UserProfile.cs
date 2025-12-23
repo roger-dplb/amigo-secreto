@@ -1,3 +1,4 @@
+using amigosecreto.DTOs.GroupMembers;
 using amigosecreto.DTOs.User;
 using amigosecreto.Entities;
 
@@ -11,5 +12,6 @@ public class UserProfile : Profile
     {
         CreateMap<ApplicationUser, UserDto>().ReverseMap();
         CreateMap<CreateUserDto, ApplicationUser>().ReverseMap();
+        CreateMap<UserDto, GroupMemberDto>().ReverseMap();
     }
 }

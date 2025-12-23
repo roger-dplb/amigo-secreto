@@ -35,4 +35,5 @@ app.MapUserEndpoints();
 app.MapGiftsEndpoints();
 app.MapGroupsEndpoints();
 app.MapGroupMembersEndpoint();
+app.MapDrawsEndpoints();
 app.Run();

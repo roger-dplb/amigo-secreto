@@ -44,5 +44,11 @@ public static class GroupMembersEndpoints
             await service.DeleteGroupMember(id, userId);
             return Results.NoContent();
         });
+        group.MapGet("{groupId:int}", async (int groupId, IGroupMembersService service) =>
+        {
+            var members = await service.GetGroupMembersByGroupId(groupId);
+            return Results.Ok(members);
+        });
     }
 }
+

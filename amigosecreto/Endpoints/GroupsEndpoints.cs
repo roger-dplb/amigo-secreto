@@ -9,7 +9,7 @@ public static class GroupsEndpoints
     public static void MapGroupsEndpoints(this WebApplication app)
     {
         var group = app.MapGroup("/groups").WithTags("Groups");
-        group.MapGet("{userId}", GetGroupsByUserId);
+        group.MapGet("{ownerId}", GetGroupsByUserId);
         group.MapGet("/{id:int}", GetGroupById);
         group.MapPost("", CreateGroup);
         group.MapPut("/{id:int}", UpdateGroup);

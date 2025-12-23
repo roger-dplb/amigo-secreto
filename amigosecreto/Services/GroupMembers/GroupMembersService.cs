@@ -42,5 +42,15 @@ public class GroupMembersService(IGroupMembersRepository repository, IMapper map
         }
         return await _repository.DeleteGroupMember(groupMember);
     }
+
+    public async Task<List<GroupMemberDto>> GetGroupMembersByGroupId(int groupId)
+    {
+        var groupMembers = await _repository.GetGroupMembersByGroupId(groupId);
+        if (groupMembers == null || !groupMembers.Any())
+        {
+            throw new NotFoundException("No members found for the group.", groupId);
+        }
+        return _mapper.Map<List<GroupMemberDto>>(groupMembers);
+    }
 }
 
